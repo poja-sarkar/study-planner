@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>পড়ার খাতা – স্টাডি প্ল্যানার</title>
+<meta name="claude:search" content="A Bengali-language study planner for students with a daily task checklist, a weekly class routine, exam countdowns and a 25-minute focus timer. Styled like a ruled school exercise book. Works on phones; data stays in the browser. Similar to a to-do app combined with a pomodoro timer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#F4F7FF;--card:#FFFFFF;--ink:#1D2B53;--mute:#5F6B8F;--line:#D5DDF3;--margin:#E5484D;--mark:#FFD84D;--ok:#1E9E6A;--btn:#1D2B53;--btnt:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1530;--card:#171F42;--ink:#E8ECFF;--mute:#9AA6D1;--line:#2A3566;--margin:#FF6B70;--mark:#FFD84D;--ok:#3DD598;--btn:#FFD84D;--btnt:#1D2B53;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F1530;--card:#171F42;--ink:#E8ECFF;--mute:#9AA6D1;--line:#2A3566;--margin:#FF6B70;--mark:#FFD84D;--ok:#3DD598;--btn:#FFD84D;--btnt:#1D2B53;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif;font-size:16px;line-height:1.5;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 104px}
+h1{font-size:26px;line-height:1.2;margin:0 0 2px;font-weight:700}
+.date{color:var(--mute);margin:0 0 18px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--margin);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.hero b{font-size:34px;line-height:1.1}
+.sub{color:var(--mute);font-size:14px}
+.ring circle{fill:none;stroke-width:8}
+.add{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--mark);outline-offset:1px}
+.add input.grow{flex:1 1 160px}
+.btn{font:inherit;font-weight:600;background:var(--btn);color:var(--btnt);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.item.done .t{text-decoration:line-through;color:var(--mute)}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);background:transparent;color:#fff;cursor:pointer;flex:none;font-size:15px;line-height:1;padding:0}
+.done .chk{background:var(--ok);border-color:var(--ok)}
+.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{background:var(--mark);color:#1D2B53;border-radius:6px;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.x{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;padding:0 4px;line-height:1}
+.empty{color:var(--mute);text-align:center;padding:22px 8px;border:1.5px dashed var(--line);border-radius:12px;background:var(--card)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px}
+.chip{font:inherit;flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.time{font-weight:700;min-width:74px;color:var(--margin)}
+.cd{text-align:right;line-height:1.2}
+.cd b{font-size:22px;display:block}
+.hot b{color:var(--margin)}
+.timer{text-align:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--margin);border-radius:14px;padding:26px 12px;margin-bottom:12px}
+.tm{font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.note{text-align:center;color:var(--ok);font-weight:600;min-height:24px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;font:inherit;font-size:13px;background:none;border:0;color:var(--mute);padding:6px 0;cursor:pointer;border-radius:10px}
+nav button span{display:block;font-size:22px;line-height:1.2}
+nav button.on{color:var(--ink);font-weight:700;background:var(--paper)}
+.clr{display:block;margin:12px auto 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="মূল মেনু"></nav>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var S;try{S=JSON.parse(localStorage.getItem('pk')||'null')}catch(e){}
+S=S||{tasks:[],routine:[],exams:[],sess:{}};
+function save(){try{localStorage.setItem('pk',JSON.stringify(S))}catch(e){}}
+var bn=function(n){return Number(n).toLocaleString('bn-BD')};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var tab='today',selDay=new Date().getDay(),mode='focus',left=1500,timer=null,endAt=0,note='';
+var DAYS=[[6,'শনি'],[0,'রবি'],[1,'সোম'],[2,'মঙ্গল'],[3,'বুধ'],[4,'বৃহ'],[5,'শুক্র']];
+var TABS=[['today','আজ','📝'],['routine','রুটিন','📅'],['exam','পরীক্ষা','🎯'],['focus','ফোকাস','⏱']];
+var dkey=function(){return new Date().toLocaleDateString('en-CA')};
+var fmt=function(s){var m=Math.floor(s/60),r=s%60;return bn(String(m).padStart(2,'0'))+':'+bn(String(r).padStart(2,'0'))};
+var ftime=function(t){var p=t.split(':'),h=+p[0],ap=h>=12?'PM':'AM';h=h%12||12;return bn(h)+':'+bn(p[1])+' '+ap};
+
+function head(){
+  return '<h1>পড়ার খাতা</h1><p class="date">'+new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})+'</p>';
+}
+function vToday(){
+  var t=S.tasks,d=t.filter(function(x){return x.d}).length,p=t.length?Math.round(d/t.length*100):0,C=2*Math.PI*34;
+  var h='<section class="hero"><div><div class="sub">আজকের অগ্রগতি</div><b>'+bn(p)+'%</b><div class="sub">'+bn(t.length)+'টির মধ্যে '+bn(d)+'টি শেষ</div></div>'+
+  '<svg class="ring" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" stroke="var(--line)"/><circle cx="42" cy="42" r="34" stroke="var(--ok)" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" transform="rotate(-90 42 42)"/></svg></section>';
+  h+='<div class="add"><input id="tt" class="grow" placeholder="কী পড়বে? যেমন: ক্যালকুলাস অধ্যায় ২" aria-label="নতুন কাজ"><input id="ts" size="9" placeholder="বিষয়" aria-label="বিষয়"><button class="btn" data-a="addt">যোগ করো</button></div>';
+  if(!t.length)h+='<div class="empty">এখনো কোনো কাজ নেই। উপরে আজকের প্রথম পড়ার কাজটা লিখে যোগ করো।</div>';
+  else{h+='<ul class="list">'+t.map(function(x){return '<li class="item'+(x.d?' done':'')+'"><button class="chk" data-a="tg" data-i="'+x.id+'" aria-label="সম্পন্ন চিহ্নিত করো">'+(x.d?'✓':'')+'</button><span class="t">'+esc(x.t)+'</span>'+(x.s?'<span class="tag">'+esc(x.s)+'</span>':'')+'<button class="x" data-a="dt" data-i="'+x.id+'" aria-label="মুছে ফেলো">×</button></li>'}).join('')+'</ul>';
+  if(d)h+='<button class="btn ghost clr" data-a="clr">শেষ হওয়া কাজ সরাও</button>';}
+  return h;
+}
+function vRoutine(){
+  var h='<div class="chips" role="tablist">'+DAYS.map(function(x){return '<button class="chip'+(x[0]===selDay?' on':'')+'" data-a="day" data-i="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="add"><input id="rt" type="time" aria-label="সময়"><input id="rs" class="grow" placeholder="বিষয়, যেমন: ডাটা স্ট্রাকচার" aria-label="বিষয়"><input id="rr" size="8" placeholder="রুম" aria-label="রুম"><button class="btn" data-a="addr">যোগ করো</button></div>';
+  var L=S.routine.filter(function(x){return x.day===selDay}).sort(function(a,b){return a.time<b.time?-1:1});
+  if(!L.length)h+='<div class="empty">এই দিনে কোনো ক্লাস নেই। সময় ও বিষয় দিয়ে ক্লাস যোগ করো।</div>';
+  else h+='<ul class="list">'+L.map(function(x){return '<li class="item"><span class="time">'+ftime(x.time)+'</span><span class="t">'+esc(x.s)+'</span>'+(x.room?'<span class="tag">'+esc(x.room)+'</span>':'')+'<button class="x" data-a="dr" data-i="'+x.id+'" aria-label="মুছে ফেলো">×</button></li>'}).join('')+'</ul>';
+  return h;
+}
+function vExam(){
+  var h='<div class="add"><input id="en" class="grow" placeholder="পরীক্ষার নাম, যেমন: ১ম সেমিস্টার ফাইনাল" aria-label="পরীক্ষার নাম"><input id="ed" type="date" aria-label="তারিখ"><button class="btn" data-a="adde">যোগ করো</button></div>';
+  var td=new Date();td.setHours(0,0,0,0);
+  var L=S.exams.map(function(x){x.df=Math.round((new Date(x.dt+'T00:00:00')-td)/864e5);return x}).sort(function(a,b){return a.dt<b.dt?-1:1});
+  if(!L.length)h+='<div class="empty">পরীক্ষার তারিখ যোগ করলে এখানে কত দিন বাকি তা দেখাবে।</div>';
+  else h+='<ul class="list">'+L.map(function(x){var hot=x.df>=0&&x.df<=3;return '<li class="item'+(hot?' hot':'')+'"><span class="t">'+esc(x.n)+'<div class="sub">'+new Date(x.dt+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})+'</div></span><span class="cd">'+(x.df>0?'<b>'+bn(x.df)+'</b>দিন বাকি':x.df===0?'<b>আজ</b>পরীক্ষা':'<b>–</b>শেষ')+'</span><button class="x" data-a="de" data-i="'+x.id+'" aria-label="মুছে ফেলো">×</button></li>'}).join('')+'</ul>';
+  return h;
+}
+function vFocus(){
+  var n=S.sess[dkey()]||0;
+  return '<div class="timer"><div class="sub">'+(mode==='focus'?'মনোযোগের সময় (২৫ মিনিট)':'বিরতি (৫ মিনিট)')+'</div><div class="tm" id="tm">'+fmt(left)+'</div><div class="row"><button class="btn" data-a="go">'+(timer?'থামাও':'শুরু করো')+'</button><button class="btn ghost" data-a="rs">আবার শুরু</button></div><div class="row"><button class="chip'+(mode==='focus'?' on':'')+'" data-a="md" data-i="focus">পড়া</button><button class="chip'+(mode==='break'?' on':'')+'" data-a="md" data-i="break">বিরতি</button></div></div><div class="note" id="nt">'+note+'</div><div class="empty">আজ সম্পন্ন করেছ <b>'+bn(n)+'</b>টি মনোযোগের সেশন</div>';
+}
+function render(){
+  var v={today:vToday,routine:vRoutine,exam:vExam,focus:vFocus}[tab]();
+  $('#app').innerHTML=head()+v;
+  $('#nav').innerHTML=TABS.map(function(x){return '<button class="'+(x[0]===tab?'on':'')+'" data-a="tab" data-i="'+x[0]+'"><span>'+x[2]+'</span>'+x[1]+'</button>'}).join('');
+}
+function tick(){
+  if(!endAt)return;
+  left=Math.max(0,Math.round((endAt-Date.now())/1000));
+  var el=$('#tm');if(el)el.textContent=fmt(left);
+  if(left<=0){
+    clearInterval(timer);timer=null;endAt=0;
+    if(mode==='focus'){S.sess[dkey()]=(S.sess[dkey()]||0)+1;save();note='দারুণ! একটি সেশন শেষ। এবার ৫ মিনিট বিরতি নাও।'}else note='বিরতি শেষ। আবার শুরু করো!';
+    try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+    mode=mode==='focus'?'break':'focus';left=mode==='focus'?1500:300;render();
+  }
+}
+function stop(){if(timer){clearInterval(timer);timer=null}endAt=0}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,i=b.dataset.i,id=Date.now(),v;
+  if(a==='tab'){tab=i;render()}
+  else if(a==='addt'){v=$('#tt').value.trim();if(!v)return;S.tasks.push({id:id,t:v,s:$('#ts').value.trim(),d:0});save();render()}
+  else if(a==='tg'){S.tasks.forEach(function(x){if(x.id==i)x.d=x.d?0:1});save();render()}
+  else if(a==='dt'){S.tasks=S.tasks.filter(function(x){return x.id!=i});save();render()}
+  else if(a==='clr'){S.tasks=S.tasks.filter(function(x){return !x.d});save();render()}
+  else if(a==='day'){selDay=+i;render()}
+  else if(a==='addr'){v=$('#rs').value.trim();var tm=$('#rt').value;if(!v||!tm)return;S.routine.push({id:id,day:selDay,time:tm,s:v,room:$('#rr').value.trim()});save();render()}
+  else if(a==='dr'){S.routine=S.routine.filter(function(x){return x.id!=i});save();render()}
+  else if(a==='adde'){v=$('#en').value.trim();var dt=$('#ed').value;if(!v||!dt)return;S.exams.push({id:id,n:v,dt:dt});save();render()}
+  else if(a==='de'){S.exams=S.exams.filter(function(x){return x.id!=i});save();render()}
+  else if(a==='go'){note='';if(timer)stop();else{endAt=Date.now()+left*1000;timer=setInterval(tick,500)}render()}
+  else if(a==='rs'){stop();note='';left=mode==='focus'?1500:300;render()}
+  else if(a==='md'){stop();note='';mode=i;left=mode==='focus'?1500:300;render()}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'||!e.target.matches('input'))return;
+  var w=e.target.closest('.add'),b=w&&w.querySelector('button.btn');if(b)b.click();
+});
+render();
+})();
+</script>
+</body>
+</html>
